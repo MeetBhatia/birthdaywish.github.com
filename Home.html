@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Happy Birthday Palak 🎉</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+      <text y='0.8em' font-size='90'>🎂</text>
+    </svg>"
+    />
+    <!-- Font & Animation Library -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+        color: #fff;
+        overflow: hidden;
+        height: 100vh;
+      }
+
+      .slide {
+        display: none;
+        height: 100vh;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        position: relative;
+      }
+      .active {
+        display: flex;
+      }
+
+      h1 {
+        font-size: 2.5em;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        margin-bottom: 15px;
+      }
+      p {
+        font-size: 1.1em;
+        max-width: 600px;
+        line-height: 1.5;
+      }
+
+      button {
+        margin-top: 30px;
+        padding: 12px 30px;
+        background: #fff;
+        color: #a64ca6;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        z-index: 2;
+      }
+      button:hover {
+        background: #fbc2eb;
+        color: #fff;
+      }
+
+      img.photo {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        margin: 20px 0;
+        z-index: 2;
+      }
+
+      .cake {
+        font-size: 80px;
+        animation: float 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-15px);
+        }
+      }
+
+      /* Confetti rain */
+      .confetti {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+      .confetti span {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        opacity: 0.8;
+        animation: fall 3s linear infinite;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10px) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Fireworks canvas */
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 1.8em;
+        }
+        p {
+          font-size: 1em;
+        }
+        button {
+          padding: 10px 20px;
+        }
+        img.photo {
+          width: 140px;
+          height: 140px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 🎈 Slide 1 -->
+    <div class="slide active" id="slide1">
+      <h1>Hey Miss Palak...</h1>
+      <p>Someone has prepared something special for you 🎁</p>
+      <button onclick="nextSlide()">Click to Begin</button>
+    </div>
+
+    <!-- 💖 Slide 2 -->
+    <div class="slide" id="slide2">
+      <h1>You’re truly amazing 💕</h1>
+      <p>
+        Your kindness, smile, and energy light up every place you walk into.
+      </p>
+      <button onclick="nextSlide()">Next ➜</button>
+    </div>
+
+    <!-- 🎂 Slide 3 -->
+    <div class="slide" id="slide3">
+      <div class="cake">🎂</div>
+      <img src="assets/Miss Palak.jpeg" alt="Miss Palak" class="photo" />
+      <h1>Wishing You the Sweetest Birthday!</h1>
+      <p>May your day be filled with love, laughter, and truffle cake!</p>
+      <button onclick="nextSlide()">Next ➜</button>
+    </div>
+
+    <!-- 💌 Slide 4 -->
+    <div class="slide" id="slide4">
+      <h1>Dear Mugluuuuu,</h1>
+      <p>
+        Thank you for being such a wonderful person in my life.<br />
+        You deserve all the happiness in the world 🌸
+      </p>
+      <button onclick="nextSlide()">Next ➜</button>
+    </div>
+
+    <!-- 🎆 Slide 5 -->
+    <div class="slide" id="slide5">
+      <h1>🎉 Happiest Birthday Dear 🎉</h1>
+      <p>Made with 💖 by Your Gugluuuuu</p>
+      <button onclick="restartSlides()">Replay</button>
+    </div>
+
+    <!-- Confetti -->
+    <div class="confetti" id="confetti"></div>
+
+    <!-- Fireworks -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- Music -->
+    <audio id="bgMusic" src="assets/Happy Birthday Music.mpeg" loop></audio>
+
+    <script>
+      let current = 1;
+      const totalSlides = 5;
+      const confettiContainer = document.getElementById("confetti");
+
+      function showSlide(n) {
+        document
+          .querySelectorAll(".slide")
+          .forEach((s) => s.classList.remove("active"));
+        const slide = document.getElementById(`slide${n}`);
+        slide.classList.add("active");
+        gsap.fromTo(
+          slide,
+          { opacity: 0, y: 50 },
+          { opacity: 1, y: 0, duration: 1 }
+        );
+      }
+
+      function nextSlide() {
+        // 🔊 Start music on FIRST click
+        document
+          .getElementById("bgMusic")
+          .play()
+          .catch(() => {});
+
+        if (current < totalSlides) {
+          current++;
+          showSlide(current);
+          if (current === totalSlides) {
+            startFireworks();
+          }
+        }
+      }
+
+      function restartSlides() {
+        stopFireworks();
+        const m = document.getElementById("bgMusic");
+        m.pause();
+        m.currentTime = 0;
+        current = 1;
+        showSlide(current);
+      }
+
+      /* 🎊 Confetti Rain */
+      for (let i = 0; i < 60; i++) {
+        const span = document.createElement("span");
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.animationDelay = Math.random() * 3 + "s";
+        span.style.background = [
+          "#fff5ba",
+          "#ffb6c1",
+          "#ffd700",
+          "#d8bfd8",
+          "#a6c1ee",
+        ][Math.floor(Math.random() * 5)];
+        confettiContainer.appendChild(span);
+      }
+
+      /* 🎆 Fireworks Animation */
+      const canvas = document.getElementById("fireworks");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let fireworksActive = false;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function random(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function createFirework() {
+        const x = random(0, canvas.width);
+        const y = random(canvas.height / 2, canvas.height);
+        const color = `hsl(${random(0, 360)}, 100%, 70%)`;
+
+        for (let i = 0; i < 40; i++) {
+          particles.push({
+            x,
+            y,
+            angle: random(0, Math.PI * 2),
+            speed: random(2, 6),
+            life: 100,
+            color,
+          });
+        }
+      }
+
+      function updateFireworks() {
+        if (!fireworksActive) return;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p, i) => {
+          p.x += Math.cos(p.angle) * p.speed;
+          p.y += Math.sin(p.angle) * p.speed;
+          p.life -= 2;
+          p.speed *= 0.98;
+
+          if (p.life <= 0) particles.splice(i, 1);
+
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.life / 100;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (Math.random() < 0.05) createFirework();
+        requestAnimationFrame(updateFireworks);
+      }
+
+      function startFireworks() {
+        fireworksActive = true;
+        createFirework();
+        updateFireworks();
+      }
+
+      function stopFireworks() {
+        fireworksActive = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = [];
+      }
+    </script>
+  </body>
+</html>
